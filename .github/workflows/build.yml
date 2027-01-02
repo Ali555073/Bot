@@ -1,31 +1,19 @@
-name: Build JAR
-
+name: Build
 on:
-  workflow_dispatch:
   push:
-    branches: [main]
-
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
-
-      - name: Build Plugin
-        run: mvn clean package
-
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
+      - run: unzip -o '*.zip'
+      - run: mvn -B clean package -f "$(find . -name pom.xml | head -n 1)"
+      - uses: actions/upload-artifact@v4
         with:
-          name: Plugin-JAR
-          path: target/*.jar
-                    
+          name: GH7MD
+          path: '**/target/GH7MD.jar'
